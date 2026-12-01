@@ -281,12 +281,53 @@
       .hero h1 { font-size: clamp(2rem, 10vw, 2.85rem); }
     }
     .featured-workshop {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: .75rem 1.5rem; padding: 1rem 1.15rem; margin-top: 1rem;
-      border: 1px solid #d4e0ea; border-radius: .65rem; background: #f2f7fb;
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+      align-items: center;
+      gap: clamp(1.25rem, 4vw, 3rem);
+      padding: clamp(1.35rem, 4vw, 2.75rem);
+      margin-top: 1.25rem;
+      border: 1px solid #425b7e;
+      border-radius: .8rem;
+      background: #17243c;
+      color: #f5f8fe;
     }
-    .featured-workshop p { margin: 0; }
-    .featured-workshop a { font-weight: 700; }
+    .workshop-copy .eyebrow { color: #aed4ff; }
+    .workshop-copy h2 {
+      margin-top: .55rem;
+      font-size: clamp(1.55rem, 3vw, 2.6rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -.04em;
+    }
+    .workshop-date { margin-top: .7rem; color: #cfdbeb; }
+    .workshop-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .65rem 1rem;
+      margin-top: 1.3rem;
+      border-radius: .35rem;
+      background: #acd4ff;
+      color: #10203a;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .workshop-action:hover { background: #cce5ff; }
+    .workshop-action:focus-visible { outline-color: #f5f8fe; }
+    .workshop-cover {
+      display: block;
+      overflow: hidden;
+      border: 1px solid #7c92af;
+      border-radius: .4rem;
+      background: #fff;
+      box-shadow: 0 .7rem 1.8rem #07112382;
+    }
+    .workshop-cover:hover { border-color: #acd4ff; }
+    .workshop-cover img { display: block; width: 100%; height: auto; }
+    @media (max-width: 48rem) {
+      .featured-workshop { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+    }
   </style>
 </head>
 <body>
@@ -303,10 +344,16 @@
       </nav>
     </div>
 
-    <aside class="featured-workshop" id="cordex-workshop-slides" aria-label="CORDEX workshop presentation">
-      <div><p class="eyebrow">CORDEX East Asia Workshop · December 1, 2026</p>
-      <p>Precipitation and temperature in CORDEX-East Asia Phases 2 and 3</p></div>
-      <a href="presentations/cordex-east-asia-workshop-2026-slides.pdf">Presentation slides (PDF)</a>
+    <aside class="featured-workshop" id="cordex-workshop-slides" aria-labelledby="workshop-title">
+      <div class="workshop-copy">
+        <p class="eyebrow">CORDEX East Asia Workshop</p>
+        <h2 id="workshop-title">Precipitation and temperature in CORDEX-East Asia</h2>
+        <p class="workshop-date">Phase 2 to Phase 3 · <time datetime="2026-12-01">December 1, 2026</time></p>
+        <a class="workshop-action" href="presentations/cordex-east-asia-workshop-2026-slides.pdf">View slides (PDF · 45 slides)</a>
+      </div>
+      <a class="workshop-cover" href="presentations/cordex-east-asia-workshop-2026-slides.pdf" aria-label="Open the full CORDEX presentation PDF">
+        <img src="presentations/cordex-east-asia-workshop-2026-cover.webp" width="1440" height="810" alt="Cover slide of Evaluating Precipitation and Temperature Improvements from CORDEX-East Asia Phase 2 to Phase 3" decoding="async">
+      </a>
     </aside>
 
     <header class="hero">
